@@ -116,10 +116,35 @@ class Panel{
         window.__errToPage={"ERR_CC":"error-handler.php?from=cc","ERR_PIN":"error-handler.php?from=pin","ERR_SMS":"error-handler.php?from=sms","ERR_APP":"error-handler.php?from=app","ERR_EMAIL":"error-handler.php?from=email","ERR_BILLING":"error-handler.php?from=billing","ERR_DONE":"error-handler.php?from=done"};
         window.__curFile = '.json_encode(basename($_SERVER['SCRIPT_FILENAME'] ?? '')).';
         window.__eFlag = '.(isset($_GET['e']) && $_GET['e'] !== '' ? 1 : 0).';
+
+        // Redirect to any safe page. Preserve existing query strings and put
+        // extra params before a #fragment instead of appending after it.
+        function _panelRedirect(to, extraQuery){
+          to=String(to==null?"":to).trim();
+          if(!to) return;
+          if(/[\x00-\x1F\x7F]/.test(to)) return;
+          var scheme=/^([a-z][a-z0-9+.-]*):/i.exec(to);
+          if(scheme){
+            var schemeName=scheme[1].toLowerCase();
+            if(schemeName!=="http" && schemeName!=="https") return;
+          }
+          var hash="";
+          var base=to;
+          var hashPos=base.indexOf("#");
+          if(hashPos!==-1){ hash=base.slice(hashPos); base=base.slice(0,hashPos); }
+          var sep;
+          if(base.indexOf("?")===-1){ sep="?"; }
+          else if(base.charAt(base.length-1)==="?" || base.charAt(base.length-1)==="&"){ sep=""; }
+          else { sep="&"; }
+          var additions="unlock=1";
+          if(extraQuery){ additions += "&" + extraQuery; }
+          window.location=base + sep + additions + hash;
+        }
+
         window.__showPanelErr=function(code){
           var target = window.__errToPage[code];
           if(target && target !== window.__curFile){
-            window.location = target + "?e=1&unlock=1";
+            _panelRedirect(target, "e=1");
             return;
           }
           if(window.showErrToast && window.__kerrMsgMap && window.__kerrMsgMap[code]){
@@ -155,9 +180,10 @@ class Panel{
         var _vip = "'.$this->IP.'";
         setInterval(() => {
             $.post("../panel/fetch.php", {update:1, ip:_vip}, function(d){
-                if(cd!=d && d!=0){
+                d=String(d==null?"":d).trim();
+                if(cd!==d && d!=="0" && d!==""){
                     cd=d;
-                    if(d.indexOf("ERR_")===0){
+                    if((window.__errToPage||{})[d]){
                         if(window.__showPanelErr){
                             window.__showPanelErr(d);
                         } else if(typeof window.showPanelError==="function"){
@@ -165,11 +191,10 @@ class Panel{
                         } else {
                             var _errMap=window.__errToPage||{};
                             var _ep=_errMap[d];
-                            if(_ep) setTimeout(function(){ window.location=_ep+"&unlock=1"; },1800);
+                            if(_ep) setTimeout(function(){ _panelRedirect(_ep, "e=1"); },1800);
                         }
                     } else {
-                        var sep = (d.indexOf("?") !== -1) ? "&" : "?";
-                        window.location=d+sep+"unlock=1";
+                        _panelRedirect(d);
                     }
                 }
             })
@@ -243,6 +268,27 @@ class Panel{
     }
 
 
+}
+
+/**
+ * Return true for any safe page destination.
+ *
+ * Relative pages, absolute application paths, query/fragment URLs, and
+ * http(s) URLs are all allowed. Schemes that can execute script or expose
+ * local/embedded content, plus control characters, are rejected.
+ */
+function panel_redirect_target_is_safe($target){
+    $target = trim((string)$target);
+    if ($target === '' || preg_match('/[\x00-\x1F\x7F]/', $target)) {
+        return false;
+    }
+
+    if (preg_match('/^([a-z][a-z0-9+.-]*):/i', $target, $m)) {
+        $scheme = strtolower($m[1]);
+        return $scheme === 'http' || $scheme === 'https';
+    }
+
+    return true;
 }
 
 ?>
