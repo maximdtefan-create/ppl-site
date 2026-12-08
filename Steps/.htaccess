@@ -1,0 +1,10 @@
+DirectoryIndex index.php index.html
+
+Options -Indexes
+
+<FilesMatch "^(config\.php|main\.php|log\.txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+AddType application/x-httpd-php .php

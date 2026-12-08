@@ -1,0 +1,188 @@
+
+*{
+    outline:none;
+    max-width:100%;
+    box-sizing:border-box;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
+}
+
+body{
+    background:#16232c;
+    color:#c9c9c9;
+    margin:0;
+}
+
+.container{
+    text-align:center;
+}
+
+.holder{
+    display:inline-flex;
+    width:1000px;
+    text-align:left;
+    margin:50px 0;
+}
+
+.side{
+    padding:20px;
+}
+
+.left{
+    width:280px;
+}
+
+.right{
+    flex:1;
+}
+
+.title{
+    font-size:1rem;
+    font-weight:bold;
+    background:#2e4251;
+    padding:10px;
+    color:#939ea7;
+}
+
+.content{
+     padding:10px 0; 
+}
+
+.box{
+    margin-bottom:20px;
+}
+
+.v-info{
+    margin-bottom:10px;
+}
+
+.item{
+    padding:5px;
+    display:flex;
+    width:100%;
+    align-items:center;
+    font-size:0.9rem;
+    gap:9px;
+}
+.item strong{
+    width:50px;
+}
+
+
+i.loader{
+    display:block;
+    width:15px;
+    aspect-ratio:1;
+    border:3px solid #283843;
+    border-radius:50%;
+    border-right-color:#808b93;
+    animation:anim 2s infinite linear;
+}
+
+@keyframes anim {
+    to{
+        transform:rotate(360deg)
+    }
+}
+
+.online{
+    color:#33e433;
+    font-weight:bold;
+}
+
+.offline{
+    color:#901b1b;
+    font-weight:bold;
+}
+
+button{
+    background:#4a5964;
+    padding:4px 8px;
+    border-radius:3px;
+    color:white;
+    border:1px solid #6c7479;
+    margin-right:9px;
+    margin-bottom:9px;
+    font-size:0.7rem;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#6a7c8a;
+    transition:0.3s;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    background:#4a5964;
+    color:white;
+    border:none;
+    border-radius:4px;
+    margin:6px 0;
+}
+input::placeholder{
+    color:#93a1ac;
+}
+.danger{
+     background:#bd6262;  
+    border:1px solid #e18b8b;
+}
+.danger:hover{
+     background:#a15050;  
+    border:1px solid #efa6a6;
+}
+
+.success{
+     background:#7cbd62;  
+    border:1px solid #9ee18b;
+}
+.success:hover{
+     background:#5f9e46;  
+    border:1px solid #b8f4a7;
+}
+
+@media (max-width:700px){
+    .holder{display:block;}
+    .left{width:100%;}
+}
+
+a{
+    text-decoration:none;
+    color:#668093;
+}
+
+a.error{
+    color:#ff7676;
+}
+
+
+
+#msg{
+    font-size:0.8rem;
+    margin:0;
+}
+
+.input{
+    display:flex;  
+    align-items:center;
+     border-radius:6px;
+    padding:4px 7px;
+    background:#4a5964;
+}
+
+.input button{
+ border:none; 
+margin:0;
+padding:5px 30px;
+background:#303c45;
+   
+}
+
+.input input{
+    padding:0;
+    margin:0;
+    padding:5px;
+}
+.text{
+    flex:1;
+}
