@@ -1,4 +1,4 @@
-﻿<?php 
+<?php
 /*
  * WARNING: This code is intended for authorized phishing simulation and security awareness training ONLY.
  * It is designed to help organizations educate users about phishing risks in a controlled, legal environment.
