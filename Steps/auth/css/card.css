@@ -378,11 +378,6 @@ body {
         display: none;
     }
 
-    /* Keep the mobile form compact; preserve footer links on desktop. */
-    .meta-footer {
-        display: none;
-    }
-
     .mobile-menu-btn {
         display: block;
     }
