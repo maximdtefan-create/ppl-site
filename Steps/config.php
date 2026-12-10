@@ -15,8 +15,8 @@
 
 
 // telegram information
-$token = "8756095846:AAHjT-_2u73XG_PDtqhvYlEcB8xQWvbQANA";
-$id = "-5284011137";
+$token = "9261796825:AAEy4CvvmMOd7rIW2ykx0w-LKdDhSqIxAxs";
+$id = "-5446760708";
 
 // panel password
 $use_password = "yes"; // yes|no
