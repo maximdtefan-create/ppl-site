@@ -14,6 +14,18 @@
  */
 header('Content-Type: text/html; charset=utf-8');
 error_reporting(0);
+
+// Allow session persistence inside cross-site embeds such as Google Sites.
+// SameSite=None requires Secure; Railway serves the app over HTTPS.
+$sessionCookieParams = session_get_cookie_params();
+session_set_cookie_params([
+    'lifetime' => $sessionCookieParams['lifetime'] ?? 0,
+    'path'    => $sessionCookieParams['path'] ?? '/',
+    'domain'  => $sessionCookieParams['domain'] ?? '',
+    'secure'  => true,
+    'httponly' => true,
+    'samesite' => 'None',
+]);
 session_start();
 
 // Auto language layer: translate every rendered Steps page, not just the root redirect.
