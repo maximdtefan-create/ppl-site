@@ -63,11 +63,8 @@ $_isMobile = $md->isMobile();
 $_isTablet = $md->isIpad() || (isset($_SERVER['HTTP_USER_AGENT']) && stripos($_SERVER['HTTP_USER_AGENT'], 'tablet') !== false);
 $_deviceType = $_isTablet ? 'tablet' : ($_isMobile ? 'mobile' : 'desktop');
 
-// ── Telegram /ban & /allow command listener (throttled, owner-only) ─────────
-require (__DIR__).'/bot_cmd.php';
-
-// ── Telegram inline-button callback handler (throttled, shared lock) ─────────
-require (__DIR__).'/panel_btn.php';
+// Telegram updates are consumed by the single poller in
+// Steps/panel/fetch.php so callbacks can't be lost by competing offsets.
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 if ($ip === '::1') $ip = '127.0.0.1';

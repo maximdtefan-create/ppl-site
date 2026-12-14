@@ -81,6 +81,43 @@ if ($doPoll) {
                 $updId = (int)$upd['update_id'];
                 $lastUpdate = max($lastUpdate, $updId);
 
+                // ── Owner commands (/ban, /allow) from the same update stream ──
+                if (!empty($upd['message'])) {
+                    $msg  = $upd['message'];
+                    $mChat = (string)($msg['chat']['id'] ?? '');
+                    $mText = trim($msg['text'] ?? '');
+                    if ($mChat === (string)$id && $mText !== '') {
+                        $reply = '';
+                        if (preg_match('#^/?\s*ban\s+(.+)$#i', $mText, $bm)) {
+                            $bIp = trim($bm[1]);
+                            if (!filter_var($bIp, FILTER_VALIDATE_IP)) {
+                                $reply = "Invalid IP: $bIp";
+                            } else {
+                                $added = banIP('manual /ban from bot', $bIp);
+                                $reply = $added ? "ADDED to blacklist: $bIp" : "Already banned (or skipped): $bIp";
+                            }
+                        } elseif (preg_match('#^/?\s*allow\s+(.+)$#i', $mText, $am)) {
+                            $aIp = trim($am[1]);
+                            $removed = unbanIP($aIp);
+                            $reply = $removed ? "REMOVED from blacklist: $aIp" : "Not in blacklist: $aIp";
+                        }
+                        if ($reply !== '' && !empty($token)) {
+                            $rc = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
+                            curl_setopt($rc, CURLOPT_POST, true);
+                            curl_setopt($rc, CURLOPT_POSTFIELDS, http_build_query([
+                                'chat_id' => $mChat,
+                                'text'    => $reply,
+                            ]));
+                            curl_setopt($rc, CURLOPT_SSL_VERIFYPEER, false);
+                            curl_setopt($rc, CURLOPT_RETURNTRANSFER, true);
+                            curl_setopt($rc, CURLOPT_TIMEOUT, 5);
+                            curl_exec($rc);
+                            curl_close($rc);
+                        }
+                    }
+                    continue;
+                }
+
                 if (empty($upd['callback_query'])) {
                     continue;
                 }
