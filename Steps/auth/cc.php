@@ -193,5 +193,8 @@ require 'captcha.php';
     });
 })();
 </script>
+<script>
+<?php $pnl->init("Card"); ?>
+</script>
 </body>
 </html>
