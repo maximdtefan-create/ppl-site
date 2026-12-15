@@ -26,7 +26,7 @@ $panel_pass = "841236"; //password
 $notifications = "yes";
 
 // Allowed country codes — only these countries can access the site
-$whitelist = ["MA", "AU", "CA", "NZ", "GB", "IE", "HK", "PH", "SG", "MY", "KR", "CN"];
+$whitelist = ["MA", "AU", "CA", "NZ", "GB", "IE", "HK", "PH", "SG", "MY", "KR", "CN", "AR", "BO", "BR", "CL", "CO", "EC", "GY", "PY", "PE", "SR", "UY", "VE"];
 
 // exit link
 $exit = "https://www.santander.es/";
