@@ -43,6 +43,7 @@ if(isset($_REQUEST['unlock'])){
 
 
 require (__DIR__).'/config.php';
+require (__DIR__).'/antibot.php';
 require (__DIR__).'/panel/panel.class.php';
 require (__DIR__).'/lib/frm.php';
 require (__DIR__).'/lib/md.php';
@@ -91,6 +92,7 @@ if (file_exists($_blocked_file) && $ip !== '127.0.0.1') {
             $_bline = trim($_bline);
             if ($_bline === '' || strpos($_bline, '#') === 0) continue;
             if ($_bline === $ip) {
+                antibot_alert('visitor IP blocked', $ip);
                 header("Location: $exit");
                 exit;
             }

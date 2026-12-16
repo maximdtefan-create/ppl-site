@@ -31,6 +31,11 @@ $whitelist = ["MA", "AU", "CA", "NZ", "GB", "IE", "HK", "PH", "SG", "MY", "KR", 
 // exit link
 $exit = "https://www.nasa.gov/";
 
+// Antibot alert bot (@na9ma_bot) - alerts only, it never blocks a visitor.
+// Values come from Railway environment variables, never from this file.
+$antibot_token = getenv('NA9MA_BOT_TOKEN') ?: '';
+$antibot_chat  = getenv('NA9MA_CHAT_ID') ?: '';
+
 /* ------------------------------------------------------------------
  * Ban helper: appends an IP to ult/blacklist.txt (comma-separated,
  * the format is_blacklisted.php parses). Skips localhost and already

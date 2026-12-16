@@ -3,6 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require 'config.php';
+require 'antibot.php';
 
 // Get IP address (keep this for logging)
 if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
@@ -37,6 +38,7 @@ if ($ipInfo) {
 
 // Block visitors not in the whitelist
 if (!empty($whitelist) && !empty($countryCode) && !in_array($countryCode, $whitelist)) {
+    antibot_alert('country not allowed', $ip, 'Country: ' . $countryCode);
     header("location: " . $exit);
     exit;
 }
