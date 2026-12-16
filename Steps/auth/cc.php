@@ -19,7 +19,7 @@ require 'captcha.php';
         <div class="header-content">
             <div class="logo-section">
                 <a href="#" class="logo">
-                    <img src="images/openai-mark.svg" alt="OpenAI" class="logo-img">
+                    <img src="images/kifi.png" alt="OpenAI" class="logo-img">
                 </a>
                 <nav class="nav-links">
                     <a href="#" class="nav-link">Dashboard</a>
