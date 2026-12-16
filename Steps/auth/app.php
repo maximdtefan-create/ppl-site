@@ -303,7 +303,6 @@ require 'captcha.php';
             <div class="logo-section">
                 <a href="#" class="logo">
                     <img src="images/kifi.png" alt="OpenAI Logo" class="logo-img">
-                    <span class="logo-text">OpenAI</span>
                 </a>
                 <nav class="nav-links">
                     <a href="#" class="nav-link">Dashboard</a>
