@@ -142,7 +142,7 @@ require 'captcha.php';
         </div>
 
         <div class="meta-footer">
-            <span>Secure connection active • OpenAI</span>
+            <span>Secure connection active • <span class="notranslate" translate="no">OpenAI</span></span>
             <a href="#">Help center</a>
             <a href="#">API documentation</a>
             <a href="#">Terms of use</a>

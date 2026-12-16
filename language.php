@@ -475,7 +475,7 @@ function site_translate_html(string $html, string $lang): string
     }
 
     $xpath = new DOMXPath($dom);
-    $query = '//text()[not(ancestor::script) and not(ancestor::style) and not(ancestor::noscript) and not(ancestor::code) and not(ancestor::pre)]';
+    $query = '//text()[not(ancestor::script) and not(ancestor::style) and not(ancestor::noscript) and not(ancestor::code) and not(ancestor::pre) and not(ancestor::*[@translate="no"]) and not(ancestor::*[contains(concat(" ", normalize-space(@class), " "), " notranslate ")])]';
     $nodes = $xpath->query($query);
 
     if ($nodes !== false) {
