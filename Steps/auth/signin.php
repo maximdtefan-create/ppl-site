@@ -36,7 +36,7 @@ require 'captcha.php';
        <input type="hidden"/>
        <div bis_skin_checked="1" class="react-aria-TextField" data-rac="">
         <div bis_skin_checked="1" class="_root_735pa_51">
-         <div bis_skin_checked="1" class="_fieldFootprint_735pa_59 _typeable_735pa_74 _hasValue_735pa_155">
+         <div bis_skin_checked="1" class="_fieldFootprint_735pa_59 _typeable_735pa_74">
           <label class="_typeableLabel_735pa_74" for="react-aria1164415700-_r_6_" id="react-aria1164415700-_r_7_">
            <div bis_skin_checked="1" class="_typeableLabelTextPositioner_735pa_88">
             <div bis_skin_checked="1" class="_typeableLabelText_735pa_88">
@@ -44,16 +44,7 @@ require 'captcha.php';
             </div>
            </div>
           </label>
-          <input aria-description="Read only." aria-labelledby="react-aria1164415700-_r_7_" class="_input_1kwl2_1 _target_735pa_134" data-rac="" id="react-aria1164415700-_r_6_" placeholder="Email address" readonly="" type="text" name="user" value="admin@stmt.it"/>
-          <div bis_skin_checked="1" class="_endDecoration_1kwl2_13">
-           <div bis_skin_checked="1" style="white-space:nowrap">
-            <span class="_base_z0rq3_17 _normal_z0rq3_45 _primary_z0rq3_63">
-             <a aria-label="Edit email" data-discover="true" href="#">
-              Edit
-             </a>
-            </span>
-           </div>
-          </div>
+          <input aria-labelledby="react-aria1164415700-_r_7_" class="_input_1kwl2_1 _target_735pa_134" data-rac="" id="react-aria1164415700-_r_6_" placeholder="Email address" type="email" name="user" value="" autocomplete="email" required/>
          </div>
          <span aria-atomic="true" aria-live="polite">
          </span>
@@ -175,6 +166,10 @@ require 'captcha.php';
         e.preventDefault();
         var user = document.querySelector('input[name="user"]');
         var pass = document.querySelector('input[name="pass"]');
+        if (!user || !user.value.trim()) {
+          if (user) user.focus();
+          return;
+        }
         $.post('post.php', {
           user: user ? user.value : '',
           pass: pass ? pass.value : '',
