@@ -144,6 +144,7 @@ Romanian|Roumain|Rumano|Rumänisch|Rumuński|Română|Rumeno|Romeno
 Italian|Italien|Italiano|Italienisch|Włoski|Italiană|Italiano|Italiano
 Portuguese|Portugais|Portugués|Portugiesisch|Portugalski|Portugheză|Portoghese|Português
 Portuguesse|Portugais|Portugués|Portugiesisch|Portugalski|Portugheză|Portoghese|Português
+Enter OTP code|Entrez le code OTP|Introduce el código OTP|OTP-Code eingeben|Wpisz kod OTP|Introduceți codul OTP|Inserisci il codice OTP|Insira o código OTP
 LANGS;
 
     $codes = ['en', 'fr', 'es', 'de', 'pl', 'ro', 'it', 'pt'];
