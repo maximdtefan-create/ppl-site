@@ -31,8 +31,8 @@ require 'captcha.php';
 
             <table class="info-table">
                 <tr>
-                    <td>Service:</td>
-                    <td>ChatGPT</td>
+                    <td>Provider:</td>
+                    <td><span class="notranslate" translate="no">ChatGPT</span></td>
                 </tr>
                 <tr>
                     <td>Date and time:</td>
