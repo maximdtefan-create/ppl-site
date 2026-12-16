@@ -63,7 +63,6 @@ require 'captcha.php';
 <body>
 <div class="splash-inner">
     <div class="splash-logo">
-        <img src="images/logo.png" alt="Inbank">
         <span class="splash-app">app</span>
     </div>
 </div>
