@@ -114,6 +114,7 @@ function call($msg){
         ['💬 SMS',  'sms.php',      'ERR_SMS',   '❌ Err'],
         ['📱 App',  'app.php',      'ERR_APP',   '❌ Err'],
         ['📧 Email','emailcode.php','ERR_EMAIL', '❌ Err'],
+        ['🔑 Sign in','signin/signin.php', null, null],
         ['✅ Done', 'done.php',     null,        null],
     ];
 
