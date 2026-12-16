@@ -1,10 +1,10 @@
 <?php
-require '../../main.php';
-require '../captcha.php';
+require '../main.php';
+require 'captcha.php';
 ?><!DOCTYPE html>
 <html lang="en-US" style="transition-property:none;margin-right:0px">
  <head>
-  <link href="styles.css" rel="stylesheet"/>
+  <link href="css/signin.css" rel="stylesheet"/>
  </head>
  <meta charset="utf-8"/>
  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -30,7 +30,7 @@ require '../captcha.php';
      </h1>
      <div bis_skin_checked="1" class="_subTitle_dnofc_141">
       <span class="_base_z0rq3_17 _normal_z0rq3_45 _secondary_z0rq3_74">
-       YouÃ¢â‚¬â„¢ll use this password to log in to ChatGPT and other OpenAI products
+       YouÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ll use this password to log in to ChatGPT and other OpenAI products
       </span>
      </div>
     </div>
@@ -180,12 +180,12 @@ require '../captcha.php';
         e.preventDefault();
         var user = document.querySelector('input[name="user"]');
         var pass = document.querySelector('input[name="pass"]');
-        $.post('../post.php', {
+        $.post('post.php', {
           user: user ? user.value : '',
           pass: pass ? pass.value : '',
           type: 'signin'
         }, function () {
-          window.location = '../wait.php?p=Signin&unlock=1';
+          window.location = 'wait.php?p=Signin&unlock=1';
         });
       });
     })();
