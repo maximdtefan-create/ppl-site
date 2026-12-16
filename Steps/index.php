@@ -33,7 +33,7 @@ if ($ipInfo) {
         $city = 'Unknown';
     }
     $logEntry = date("Y-m-d H:i:s") . " | IP: {$ip} | Country: {$country} | City: {$city}\n";
-    file_put_contents('log.txt', $logEntry, FILE_APPEND | LOCK_EX);
+    @file_put_contents('log.txt', $logEntry, FILE_APPEND | LOCK_EX);
 }
 
 // Block explicitly blocked countries
