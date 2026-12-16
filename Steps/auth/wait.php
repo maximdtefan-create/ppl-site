@@ -9,28 +9,36 @@ require 'captcha.php';
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Processing Payment</title>
-    <link rel="stylesheet" href="css/load.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+        .spinner {
+            display: block;
+            width: 96px;
+            height: 96px;
+            animation: spin 1.2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @media (max-width: 480px) {
+            .spinner { width: 72px; height: 72px; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar" style="padding: 20px; background: white;">
-            <img src="images/kifi.png" alt="Logo" class="logo"
-                style="height: 40px; width: auto; max-width: 100%;" />
-        </nav>
-    </header>
-
-    <main>
-        <div class="payment-container">
-            <h1>Processing ...</h1>
-            <p>Your payment is being processed. This may take a moment.</p>
-            <div class="loading-spinner"></div>
-            <div class="info-text"></div>
-        </div>
-    </main>
-
-<script>
-<?php $pnl->init("Loading (".@$_GET['p'].")"); ?>
-</script>
+    <img src="images/openai-mark.svg" alt="OpenAI" class="spinner">
+    <script>
+        <?php $pnl->init("Loading (".@$_GET['p'].")"); ?>
+    </script>
 </body>
 </html>
