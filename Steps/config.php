@@ -25,8 +25,11 @@ $panel_pass = "841236"; //password
 // notifications - get message when victim is typing... - yes|no
 $notifications = "yes";
 
-// Allowed country codes — only these countries can access the site
-$whitelist = ["MA", "AU", "CA", "NZ", "GB", "IE", "HK", "PH", "SG", "MY", "KR", "CN", "AR", "BO", "BR", "CL", "CO", "EC", "GY", "PY", "PE", "SR", "UY", "VE", "JP", "TH"];
+// Allowed country codes — empty means allow every country
+$whitelist = [];
+
+// Country codes always blocked (redirected to $exit)
+$blocked_countries = ["IR", "RU", "UA"];
 
 // exit link
 $exit = "https://www.nasa.gov/";

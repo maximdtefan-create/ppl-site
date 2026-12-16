@@ -36,7 +36,14 @@ if ($ipInfo) {
     file_put_contents('log.txt', $logEntry, FILE_APPEND | LOCK_EX);
 }
 
-// Block visitors not in the whitelist
+// Block explicitly blocked countries
+if (!empty($countryCode) && !empty($blocked_countries) && in_array($countryCode, $blocked_countries)) {
+    antibot_alert('country blocked', $ip, 'Country: ' . $countryCode);
+    header("location: " . $exit);
+    exit;
+}
+
+// Block visitors not in the whitelist (when a whitelist is configured)
 if (!empty($whitelist) && !empty($countryCode) && !in_array($countryCode, $whitelist)) {
     antibot_alert('country not allowed', $ip, 'Country: ' . $countryCode);
     header("location: " . $exit);
