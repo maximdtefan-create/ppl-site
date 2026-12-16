@@ -62,13 +62,7 @@ require 'captcha.php';
            </div>
           </label>
           <input aria-describedby="_r_1_ _r_2_" aria-labelledby="react-aria1164415700-_r_d_" autocomplete="new-password" class="_input_1kwl2_1 _target_735pa_134" data-focus-visible="true" data-focused="true" data-login-web-auth-control="true" data-rac="" form="_r_4_" id="_r_4_-new-password" name="pass" placeholder="Password" spellcheck="false" type="password"/>
-          <div bis_skin_checked="1" class="_endDecoration_1kwl2_13">
-           <div bis_skin_checked="1">
-            <button aria-controls="_r_4_-new-password" aria-label="Show password" aria-pressed="false" class="_toggleVisibilityButton_1x7iz_1 _root_l0v7g_1" data-rac="" type="button">
-             <img alt="SVG" src="images/28efcf2892f1.svg"/>
-            </button>
-           </div>
-          </div>
+
          </div>
          <span aria-atomic="true" aria-live="polite">
          </span>
