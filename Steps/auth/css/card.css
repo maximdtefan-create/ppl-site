@@ -55,6 +55,12 @@ body {
     color: #1a1a1a;
 }
 
+.logo-wordmark {
+    height: 22px;
+    width: auto;
+    object-fit: contain;
+}
+
 .nav-links {
     display: flex;
     gap: 28px;
@@ -389,6 +395,10 @@ body {
     .logo-img {
         width: 24px;
         height: 24px;
+    }
+
+    .logo-wordmark {
+        height: 18px;
     }
 
     .container {
