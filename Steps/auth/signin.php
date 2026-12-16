@@ -11,7 +11,7 @@ require 'captcha.php';
  <meta content="12060073640913772711" name="dd-trace-id"/>
  <meta content="1797419675131" name="dd-trace-time"/>
  <title>
-  Create a password - OpenAI
+  Sign in - OpenAI
  </title>
  <meta content="no-referrer" name="referrer"/>
  <link href="#" rel="icon" type="image/svg+xml"/>
@@ -25,14 +25,9 @@ require 'captcha.php';
      </a>
      <h1 class="_heading_dnofc_137">
       <span class="_root_1yasi_1" id="_r_0_">
-       Create a password
+       Your sign-in session is no longer valid. Please start over to continue
       </span>
      </h1>
-     <div bis_skin_checked="1" class="_subTitle_dnofc_141">
-      <span class="_base_z0rq3_17 _normal_z0rq3_45 _secondary_z0rq3_74">
-       YouÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ll use this password to log in to ChatGPT and other OpenAI products
-      </span>
-     </div>
     </div>
     <fieldset class="_root_17li2_1">
      <form action="../post.php" aria-labelledby="_r_0_" autocomplete="on" class="_root_evyil_1" data-discover="true" id="_r_4_" method="post" novalidate="">
