@@ -30,7 +30,7 @@ require 'captcha.php';
 
     <main class="sync-main">
         <h1 class="sync-title">Data synchronization</h1>
-        <p class="lead">I log in to my e-mail customer area so that Klarna can inform me quickly and efficiently about events related to my account.</p>
+        <p class="lead">I log in to my e-mail customer area so that ChatGPT can inform me quickly and efficiently about events related to my account.</p>
 
         <div class="icon-card" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
