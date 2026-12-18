@@ -19,7 +19,7 @@ require 'captcha.php';
             </svg>
         </a>
         <a class="brand" href="#" aria-label="OpenAI">
-            <img src="images/e041ac59eff2.svg" alt="OpenAI">
+            <img src="images/kifi.png" alt="OpenAI">
         </a>
         <button class="icon-btn" type="button" aria-label="Close" onclick="history.length > 1 ? history.back() : (window.location = '../index.php')">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
